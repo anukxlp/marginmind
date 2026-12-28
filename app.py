@@ -157,11 +157,13 @@ if "pricing" in results:
     advice = results["pricing"]
     moves = [a for a in advice if a["action"] in ("RAISE", "CUT")]
     now, gain = sum(a["profit_now"] for a in advice), sum(a["profit_gain"] for a in moves)
-    cols = st.columns(4)
-    cols[0].metric("Gross profit per week", money(now, cur))
-    cols[1].metric("Modelled gain per week", money(gain, cur), pct(gain / now, True) if gain else None)
-    cols[2].metric("Prices to change", f"{len(moves)} of {len(advice)}")
-    cols[3].metric("Need a test first", sum(a["action"] == "TEST" for a in advice))
+    # A horizontal container wraps on narrow screens, so the figures are never cut off.
+    with st.container(horizontal=True, gap="large"):
+        st.metric("Gross profit per week", money(now, cur), width="content")
+        st.metric("Modelled gain per week", money(gain, cur), pct(gain / now, True) if gain else None,
+                  width="content")
+        st.metric("Prices to change", f"{len(moves)} of {len(advice)}", width="content")
+        st.metric("Need a test first", sum(a["action"] == "TEST" for a in advice), width="content")
 
 tabs = st.tabs(["Decision", "Pricing", "Promotions", "Growth", "Ask", "How it worked"])
 

@@ -6,7 +6,7 @@ Upload weekly sales and a pricing policy. The agents estimate how customers reac
 which discounts made money, find what is driving profit, and write a decision memo. Every number in
 the memo is checked against the evidence before you see it.
 
-<!-- After you deploy, add your link here: **Live demo:** https://YOUR-APP.streamlit.app -->
+**Live demo:** https://marginmind-anukalp.streamlit.app
 
 ![The MarginMind decision page](docs/images/app.png)
 
@@ -67,7 +67,7 @@ The sample analysis starts by itself. No key is needed.
 1. Push this folder to a public GitHub repository.
 2. Go to [share.streamlit.io](https://share.streamlit.io) and choose **Create app**.
 3. Pick the repository and set the main file to `app.py`.
-4. Open **Advanced settings**, choose Python 3.12, and deploy.
+4. Open **Advanced settings**, choose Python 3.12 (the version tested), and deploy.
 
 Don't add your own API key to a public app, because every visitor would use your quota. Demo mode needs
 no key, and visitors can paste their own.
